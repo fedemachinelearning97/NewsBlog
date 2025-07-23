@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}New Post - News CMS{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title mb-0">
+                    <i class="fas fa-plus-circle me-2"></i>Create New Post
+                </h2>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-4">
+                        <label for="title" class="form-label">
+                            <i class="fas fa-heading me-1"></i>Title
+                        </label>
+                        <input type="text" class="form-control form-control-lg" id="title" name="title" 
+                               placeholder="Enter news headline..." required>
+                        <div class="form-text">Make it catchy and descriptive</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="content" class="form-label">
+                            <i class="fas fa-align-left me-1"></i>Content
+                        </label>
+                        <textarea class="form-control" id="content" name="content" rows="12" 
+                                  placeholder="Write your news article here..." required></textarea>
+                        <div class="form-text">You can use HTML formatting if needed</div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane me-2"></i>Publish Post
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Preview Section -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h3 class="card-title mb-0">
+                    <i class="fas fa-eye me-2"></i>Preview
+                </h3>
+            </div>
+            <div class="card-body">
+                <div id="preview-content">
+                    <h4 id="preview-title" class="text-muted">Enter a title to see preview...</h4>
+                    <div id="preview-text" class="text-muted">Enter content to see preview...</div>
+                    <div class="text-muted mt-3">
+                        <i class="fas fa-clock me-1"></i>
+                        Published {{ moment().format('MMMM DD, YYYY [at] h:mm A') if moment else 'now' }}
+                        <span class="ms-3">
+                            <i class="fas fa-user me-1"></i>
+                            by {{ session.username }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const titleInput = document.getElementById('title');
+    const contentInput = document.getElementById('content');
+    const previewTitle = document.getElementById('preview-title');
+    const previewText = document.getElementById('preview-text');
+
+    function updatePreview() {
+        const title = titleInput.value.trim();
+        const content = contentInput.value.trim();
+
+        previewTitle.textContent = title || 'Enter a title to see preview...';
+        previewTitle.className = title ? '' : 'text-muted';
+
+        previewText.textContent = content || 'Enter content to see preview...';
+        previewText.className = content ? '' : 'text-muted';
+    }
+
+    titleInput.addEventListener('input', updatePreview);
+    contentInput.addEventListener('input', updatePreview);
+});
+</script>
+{% endblock %}
